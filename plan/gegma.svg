@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="822.5" font-family="DejaVu Sans">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#9cc3e6" stroke-width="2"/></pattern><pattern id="w" width="14" height="14" patternUnits="userSpaceOnUse"><line x1="0" y1="7" x2="14" y2="7" stroke="#d9c7a7" stroke-width="1"/></pattern></defs>
+<text x="680" y="50" font-size="26" font-weight="bold" text-anchor="middle">ბინის გეგმა — 93 მ² (ვერანდის გარეშე)</text>
+<text x="680" y="80" font-size="15" text-anchor="middle" fill="#555">სქემატური ნახაზი ვიდეოს მიხედვით · ზომები მიახლოებითია</text>
+<rect x="36.0" y="110" width="224.0" height="350" fill="url(#w)" stroke="#888" stroke-dasharray="8 5" stroke-width="2"/>
+<text x="148.0" y="278.0" font-size="17" text-anchor="middle" font-weight="bold">ვერანდა / ტერასა</text><text x="148.0" y="300.0" font-size="13" text-anchor="middle" fill="#555">(ფართში არ შედის)</text>
+<rect x="561.0" y="131.0" width="266.0" height="182.0" fill="url(#h)" stroke="#6fa3d6" stroke-dasharray="6 4"/>
+<text x="694.0" y="225.5" font-size="12" text-anchor="middle" fill="#2b6aa6">შუშის დახრილი სახურავი</text>
+<rect x="848.0" y="110" width="251.99999999999997" height="98.0" fill="#f3e6cf" opacity=".7"/>
+<rect x="785.0" y="572.0" width="315.0" height="80.50000000000003" fill="#f3e6cf" opacity=".7"/>
+<text x="974.0" y="166.0" font-size="11" text-anchor="middle" fill="#8a6a35">დახრილი ხის ჭერი</text>
+<text x="942.5" y="621.0" font-size="11" text-anchor="middle" fill="#8a6a35">დახრილი ხის ჭერი</text>
+<rect x="260" y="110" width="280" height="350" fill="none" stroke="#222" stroke-width="5"/>
+<text x="400.0" y="390.0" font-size="14" font-weight="bold" text-anchor="middle">სამზარეულო + სასადილო</text>
+<text x="400.0" y="412.0" font-size="14" text-anchor="middle" fill="#c0392b">≈ 20.0 მ²</text>
+<text x="400.0" y="430.0" font-size="11" text-anchor="middle" fill="#777">4.00 × 5.00 მ</text>
+<rect x="540" y="110" width="308.0" height="350" fill="none" stroke="#222" stroke-width="5"/>
+<text x="694.0" y="369.0" font-size="14" font-weight="bold" text-anchor="middle">მისაღები</text>
+<text x="694.0" y="391.0" font-size="14" text-anchor="middle" fill="#c0392b">≈ 22.0 მ²</text>
+<text x="694.0" y="409.0" font-size="11" text-anchor="middle" fill="#777">4.40 × 5.00 მ</text>
+<rect x="848.0" y="110" width="251.99999999999997" height="350" fill="none" stroke="#222" stroke-width="5"/>
+<text x="974.0" y="285.0" font-size="14" font-weight="bold" text-anchor="middle">საძინებელი 1</text>
+<text x="974.0" y="307.0" font-size="14" text-anchor="middle" fill="#c0392b">≈ 18.0 მ²</text>
+<text x="974.0" y="325.0" font-size="11" text-anchor="middle" fill="#777">3.60 × 5.00 მ</text>
+<rect x="260" y="460" width="154.0" height="192.5" fill="none" stroke="#222" stroke-width="5"/>
+<text x="337.0" y="556.25" font-size="12" font-weight="bold" text-anchor="middle">სველი წერტილი</text>
+<text x="337.0" y="578.25" font-size="14" text-anchor="middle" fill="#c0392b">≈ 6.1 მ²</text>
+<text x="337.0" y="596.25" font-size="11" text-anchor="middle" fill="#777">2.20 × 2.75 მ</text>
+<rect x="414.0" y="460" width="371.0" height="192.5" fill="none" stroke="#222" stroke-width="5"/>
+<text x="599.5" y="556.25" font-size="14" font-weight="bold" text-anchor="middle">დერეფანი / შესასვლელი</text>
+<text x="599.5" y="578.25" font-size="14" text-anchor="middle" fill="#c0392b">≈ 14.6 მ²</text>
+<text x="599.5" y="596.25" font-size="11" text-anchor="middle" fill="#777">5.30 × 2.75 მ</text>
+<rect x="785.0" y="460" width="315.0" height="192.5" fill="none" stroke="#222" stroke-width="5"/>
+<text x="942.5" y="523.0" font-size="14" font-weight="bold" text-anchor="middle">საძინებელი 2</text>
+<text x="942.5" y="545.0" font-size="14" text-anchor="middle" fill="#c0392b">≈ 12.4 მ²</text>
+<text x="942.5" y="563.0" font-size="11" text-anchor="middle" fill="#777">4.50 × 2.75 მ</text>
+<rect x="260" y="110" width="840" height="542.5" fill="none" stroke="#000" stroke-width="9"/>
+<line x1="260" y1="180.0" x2="260" y2="292.0" stroke="#cfe6fb" stroke-width="11"/>
+<line x1="260" y1="180.0" x2="260" y2="292.0" stroke="#2b6aa6" stroke-width="2"/>
+<text x="268" y="236.0" font-size="10" fill="#2b6aa6" transform="rotate(-90 268 236.0)" text-anchor="middle">შუშის კარი</text>
+<line x1="330.0" y1="110" x2="470.0" y2="110" stroke="#cfe6fb" stroke-width="11"/>
+<line x1="330.0" y1="110" x2="470.0" y2="110" stroke="#2b6aa6" stroke-width="2"/>
+<text x="400" y="100" font-size="11" text-anchor="middle" fill="#2b6aa6">აივნის კარი / ფანჯარა</text>
+<line x1="918.0" y1="110" x2="1044.0" y2="110" stroke="#cfe6fb" stroke-width="11"/>
+<line x1="918.0" y1="110" x2="1044.0" y2="110" stroke="#2b6aa6" stroke-width="2"/>
+<line x1="1100" y1="502.0" x2="1100" y2="600.0" stroke="#cfe6fb" stroke-width="11"/>
+<line x1="1100" y1="502.0" x2="1100" y2="600.0" stroke="#2b6aa6" stroke-width="2"/>
+<line x1="540" y1="334.0" x2="540" y2="397.00000000000006" stroke="#fff" stroke-width="11"/>
+<line x1="540" y1="334.0" x2="540.0" y2="271.0" stroke="#333" stroke-width="2.5"/>
+<path d="M540.0,271.0 A63.0,63.0 0 0 0 540,397.00000000000006" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="582.0" y1="460" x2="771.0" y2="460" stroke="#fff" stroke-width="11"/>
+<text x="676.5" y="452" font-size="10" text-anchor="middle" fill="#777">თაღი</text>
+<line x1="848.0" y1="362.0" x2="848.0" y2="425.0" stroke="#fff" stroke-width="11"/>
+<line x1="848.0" y1="362.0" x2="785.0" y2="362.0" stroke="#333" stroke-width="2.5"/>
+<path d="M785.0,362.0 A63.0,63.0 0 0 0 848.0,425.0" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="785.0" y1="544.0" x2="785.0" y2="607.0" stroke="#fff" stroke-width="11"/>
+<line x1="785.0" y1="544.0" x2="848.0" y2="544.0" stroke="#333" stroke-width="2.5"/>
+<path d="M848.0,544.0 A63.0,63.0 0 0 1 785.0,607.0" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="414.0" y1="502.0" x2="414.0" y2="558.0" stroke="#fff" stroke-width="11"/>
+<line x1="414.0" y1="502.0" x2="358.0" y2="502.0" stroke="#333" stroke-width="2.5"/>
+<path d="M358.0,502.0 A56.0,56.0 0 0 0 414.0,558.0" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="442.0" y1="460" x2="498.0" y2="460" stroke="#fff" stroke-width="11"/>
+<line x1="442.0" y1="460" x2="442.0" y2="404.0" stroke="#333" stroke-width="2.5"/>
+<path d="M442.0,404.0 A56.0,56.0 0 0 0 498.0,460" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="512.0" y1="652.5" x2="582.0" y2="652.5" stroke="#fff" stroke-width="11"/>
+<line x1="512.0" y1="652.5" x2="512.0" y2="582.5" stroke="#333" stroke-width="2.5"/>
+<path d="M512.0,582.5 A70.0,70.0 0 0 0 582.0,652.5" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<text x="547.0" y="682.5" font-size="14" font-weight="bold" text-anchor="middle">▲ შესასვლელი</text>
+<rect x="494.5" y="131.0" width="45.5" height="175.0" fill="#eee" stroke="#555"/><text x="516.9" y="215.0" font-size="10" text-anchor="middle">ქურა</text><text x="516.9" y="232.5" font-size="10" text-anchor="middle">ნიჟარა</text>
+<rect x="358.0" y="292.0" width="91.0" height="56.0" fill="#ddd" stroke="#555"/><text x="403.5" y="325.6" font-size="10" text-anchor="middle">მაგიდა</text>
+<rect x="596.0" y="610.5" width="168.0" height="38.5" fill="#e8dccc" stroke="#555"/><text x="680" y="635.0" font-size="10" text-anchor="middle">კარადა (სარკე)</text>
+<rect x="561.0" y="341.0" width="56.0" height="0" />
+<line x1="260" y1="722.5" x2="1100" y2="722.5" stroke="#444"/><line x1="260" y1="716.5" x2="260" y2="728.5" stroke="#444"/><line x1="1100" y1="716.5" x2="1100" y2="728.5" stroke="#444"/><text x="680.0" y="717.5" font-size="13" text-anchor="middle">12.00 მ</text>
+<line x1="1140" y1="110" x2="1140" y2="652.5" stroke="#444"/><line x1="1134" y1="110" x2="1146" y2="110" stroke="#444"/><line x1="1134" y1="652.5" x2="1146" y2="652.5" stroke="#444"/><text x="1148" y="381.25" font-size="13" transform="rotate(90 1148 381.25)" text-anchor="middle">7.75 მ</text>
+<text x="36.0" y="762.5" font-size="14">სულ: <tspan font-weight="bold" fill="#c0392b">93.0 მ²</tspan> (ვერანდის გარეშე) · ზომები მეტრებში</text>
+</svg>
