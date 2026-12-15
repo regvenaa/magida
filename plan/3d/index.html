@@ -47,28 +47,31 @@ body.touch #help{display:none}
 <script>
 {
 const H=2.85, EYE=1.6;
-const XE=12, Yb=12, OX=-XE/2-1.5, OZ=-Yb/2;
+// layout from the owner's sketch: kitchen west (veranda straight ahead of it), rounded glass living in the middle,
+// hall + bathroom along the south (entrance) wall, both bedrooms along the east wall
+const KW=4, VY=2, KY=7, Yb=12;                  // kitchen x0–4, y7–12 · veranda x0–4, y2–7
+const HX=KW+1.5, HY=Yb-5/1.5;                   // hall x4–5.5 (1.5 m wide, 5 m²)
+const CX=8.1, XE=10.5, BY=7;                    // bedroom column x8.1–10.5: bed1 y0–7, bed2 y7–12
+const TY=Yb-10/(CX-HX);                         // bathroom x5.5–8.1, from TY to 12 (10 m²)
+const OX=-XE/2, OZ=-Yb/2;
 const P=(x,y)=>[x+OX,y+OZ];
-// house: 9 m wide (x 3…12), 12 m long on the bedroom side, 5 m on the kitchen side; veranda 5 m along the kitchen (x 0…3)
-const KX0=3,KX1=7,CX=8.75,KY=7,HY=Yb-5/(CX-KX1);          // kitchen x3–7, y7–12 · bedroom column from x=8.75 · hall top
-const Y1=17/(XE-CX), Y2=Y1+10/(XE-CX);                   // bed1 0…Y1 · bath Y1…Y2 · bed2 Y2…12
-const LIVT=93-20-5-39;
 const cub=(P0,P1,P2,P3,n=32)=>{const r=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;r.push([u**3*P0[0]+3*u*u*t*P1[0]+3*u*t*t*P2[0]+t**3*P3[0],u**3*P0[1]+3*u*u*t*P1[1]+3*u*t*t*P2[1]+t**3*P3[1]])}return r};
 const area=p=>{let a=0;for(let i=0;i<p.length;i++){const [x0,y0]=p[i],[x1,y1]=p[(i+1)%p.length];a+=x0*y1-x1*y0}return Math.abs(a)/2};
-const mkArc=ye=>{const w=CX-KX0;return cub([KX0,KY],[KX0+0.12*w,KY-3.2],[CX-0.45*w,ye-0.4],[CX,ye])};
-const livOf=arc=>[...arc,[CX,HY],[KX1,HY],[KX1,KY]];
-let lo=0.2,hi=6.9;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(area(livOf(mkArc(m)))>LIVT)lo=m;else hi=m}
-const ARC=mkArc((lo+hi)/2), YE=(lo+hi)/2;
-const livPoly=livOf(ARC);
 const R4=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const OTH=[R4(0,KY,KW,Yb),R4(KW,HY,HX,Yb),R4(HX,TY,CX,Yb),R4(CX,0,XE,BY),R4(CX,BY,XE,Yb)].reduce((s,p)=>s+area(p),0);
+const LIVT=93-OTH;
+const mkArc=ye=>{const w=CX-KW;return cub([KW,VY],[KW+0.15*w,VY-2.2],[CX-0.45*w,ye-0.5],[CX,ye])};
+const livOf=arc=>[...arc,[CX,TY],[HX,TY],[HX,HY],[KW,HY]];
+let lo=-1,hi=5;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(area(livOf(mkArc(m)))>LIVT)lo=m;else hi=m}
+const YE=(lo+hi)/2, ARC=mkArc(YE), livPoly=livOf(ARC);
 const ROOMS=[
- {id:'hall',n:'შესასვლელი',poly:R4(KX1,HY,CX,Yb),spot:[(KX1+CX)/2,Yb-0.5,0]},
- {id:'living',n:'მომრგვალებული მისაღები',poly:livPoly,spot:[KX1+0.2,HY-0.4,-0.35]},
- {id:'kitchen',n:'სამზარეულო',poly:R4(KX0,KY,KX1,Yb),spot:[KX1-0.5,KY+0.6,Math.PI*0.75]},
- {id:'bed1',n:'საძინებელი 1',poly:R4(CX,0,XE,Y1),spot:[CX+0.5,Y1-0.5,-Math.PI*0.25]},
- {id:'bath',n:'სველი წერტილი',poly:R4(CX,Y1,XE,Y2),spot:[CX+0.5,(Y1+Y2)/2,-Math.PI/2]},
- {id:'bed2',n:'საძინებელი 2',poly:R4(CX,Y2,XE,Yb),spot:[CX+0.5,Y2+0.5,-Math.PI*0.7]},
- {id:'ver',n:'ვერანდა',poly:R4(0,KY,KX0,Yb),spot:[1.5,KY+0.6,Math.PI]}
+ {id:'hall',n:'შესასვლელი',poly:R4(KW,HY,HX,Yb),spot:[(KW+HX)/2,Yb-0.5,0]},
+ {id:'living',n:'მომრგვალებული მისაღები',poly:livPoly,spot:[5.0,4.4,-Math.PI*0.72]},
+ {id:'kitchen',n:'სამზარეულო',poly:R4(0,KY,KW,Yb),spot:[KW-0.5,Yb-0.8,Math.PI*0.2]},
+ {id:'bed1',n:'საძინებელი 1',poly:R4(CX,0,XE,BY),spot:[CX+0.5,BY-0.5,-Math.PI*0.15]},
+ {id:'bath',n:'სველი წერტილი',poly:R4(HX,TY,CX,Yb),spot:[7.2,TY+0.5,Math.PI]},
+ {id:'bed2',n:'საძინებელი 2',poly:R4(CX,BY,XE,Yb),spot:[CX+0.5,BY+0.5,-Math.PI*0.8]},
+ {id:'ver',n:'ვერანდა',poly:R4(0,VY,KW,KY),spot:[2,KY-0.5,0]}
 ];
 ROOMS.forEach(r=>r.a=r.id==='ver'?null:Math.round(area(r.poly)*10)/10);
 const TOTAL=Math.round(ROOMS.reduce((s,r)=>s+(r.a||0),0));
@@ -129,79 +132,81 @@ const wood=floorMat(woodTex,0.55);
 for(const r of ROOMS){const mat=r.id==='bath'?floorMat(tileTex,1.2):r.id==='ver'?floorMat(darkTileTex,0.8):wood;flat(r.poly,mat,0.001);if(['hall','kitchen','bath'].includes(r.id))flat(r.poly,mCeil,H,true)}
 flat(livPoly,mGlass,H+0.01,true);
 {const arcY=x=>{let b=ARC[0];for(const p of ARC)if(Math.abs(p[0]-x)<Math.abs(b[0]-x))b=p;return b[1]};
- for(let x=KX0+0.6;x<CX;x+=0.62){const y0=arcY(x),y1=x>=KX1?HY:KY;if(y1-y0>0.1)ceilings.push(seg([x,y0],[x,y1],H,H+0.07,0.05,mFrame))}
- for(let y=YE+0.6;y<KY;y+=0.8){let xa=CX;for(let x=KX0;x<=CX;x+=0.02){if(arcY(x)<=y){xa=x;break}}ceilings.push(seg([xa,y],[CX,y],H,H+0.07,0.05,mFrame))}}
-function slope(x0,y0,x1,y1,hiFar){const [ax,az]=P(x0,y0),[bx,bz]=P(x1,y1);const lo=1.85;const geo=new THREE.BufferGeometry();
- const v=hiFar?[ax,lo,az,ax,lo,bz,bx,H,bz,ax,lo,az,bx,H,bz,bx,H,az]:[ax,H,az,ax,H,bz,bx,lo,bz,ax,H,az,bx,lo,bz,bx,lo,az];
+ for(let x=KW+0.5;x<CX;x+=0.6){const y0=arcY(x),y1=x>=HX?TY:HY;ceilings.push(seg([x,y0],[x,y1],H,H+0.07,0.05,mFrame))}
+ for(let y=Math.min(...ARC.map(p=>p[1]))+0.6;y<TY;y+=0.8){let xa=KW;if(y<VY){xa=CX;for(let x=KW;x<=CX;x+=0.02){if(arcY(x)<=y){xa=x;break}}let xb=CX;for(let x=CX;x>=KW;x-=0.02){if(arcY(x)<=y){xb=x;break}}ceilings.push(seg([xa,y],[xb,y],H,H+0.07,0.05,mFrame))}else ceilings.push(seg([xa,y],[CX,y],H,H+0.07,0.05,mFrame))}}
+function slope(x0,y0,x1,y1){const [ax,az]=P(x0,y0),[bx,bz]=P(x1,y1);const lo=1.85;const geo=new THREE.BufferGeometry();
+ const v=[ax,H,az,ax,H,bz,bx,lo,bz,ax,H,az,bx,lo,bz,bx,lo,az];
  geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,3,0,3,1,0,0,3,1,0,1],2));geo.computeVertexNormals();
  const m=new THREE.Mesh(geo,L({map:ceilWoodTex,side:THREE.DoubleSide}));scene.add(m);ceilings.push(m)}
 const woodCeil=L({map:rep(ceilWoodTex,1.4,1.4),side:THREE.DoubleSide});
-// sloped wooden ceilings along the outer (east) wall of both bedrooms
-slope(XE-1.1,0,XE,Y1,false);flat(R4(CX,0,XE-1.1,Y1),woodCeil,H,true);
-slope(XE-1.1,Y2,XE,Yb,false);flat(R4(CX,Y2,XE-1.1,Yb),woodCeil,H,true);
+slope(XE-1.0,0,XE,BY);flat(R4(CX,0,XE-1.0,BY),woodCeil,H,true);
+slope(XE-1.0,BY,XE,Yb);flat(R4(CX,BY,XE-1.0,Yb),woodCeil,H,true);
 
 // ---------- walls ----------
 const O={out:true,th:0.26};
-wall(KX0,KY,KX0,Yb,[[1.2,2.2,'glassdoor'],[2.5,4.2,'win']],O);       // kitchen ↔ veranda: glass door + window
-wall(KX0,Yb,XE,Yb,[[0.9,3.0,'win'],[KX1-KX0+0.3,KX1-KX0+1.25,'closed'],[CX-KX0+1.0,CX-KX0+2.4,'win']],O); // south wall with entrance door
-wall(XE,0,XE,Yb,[[1.2,3.4,'win'],[Y1+0.8,Y1+2.0,'win'],[Y2+0.8,Y2+2.6,'win']],O);
-wall(CX,0,XE,0,[[0.8,2.4,'win']],O);
+wall(0,KY,KW,KY,[[0.4,1.3,'glassdoor'],[1.7,3.6,'win']],O);           // kitchen → veranda straight ahead
+wall(0,KY,0,Yb,[[1.0,3.4,'win']],O);
+wall(0,Yb,XE,Yb,[[0.8,2.6,'win'],[KW+0.3,KW+1.2,'closed'],[HX+1.6,HX+2.2,'win'],[CX+0.6,CX+1.9,'win']],O);
+wall(XE,0,XE,Yb,[[1.6,4.6,'win'],[BY+1.2,BY+3.6,'win']],O);
+wall(CX,0,XE,0,[[0.5,1.9,'win']],O);
 wall(CX,0,CX,YE,[],O);
+wall(KW,VY,KW,KY,[[0.15,4.85,'win']],O);                             // living ↔ veranda: glass
 for(let i=0;i<ARC.length-1;i++){const a=ARC[i],b=ARC[i+1];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);wall(a[0],a[1],b[0],b[1],[[0.02,l-0.02,'win']],O)}
-// three doors on one wall line, all facing the living room: bed1 · bath · bed2
-wall(CX,YE,CX,Yb,[[Y1-0.95-YE,Y1-0.15-YE,'door'],[(Y1+Y2)/2-0.4-YE,(Y1+Y2)/2+0.4-YE,'door'],[Y2+0.1-YE,Y2+0.9-YE,'door']]);
-wall(CX,Y1,XE,Y1);wall(CX,Y2,XE,Y2);
-wall(KX0,KY,KX1,KY,[[3.0,3.95,'arch']]);                                 // living ↔ kitchen
-wall(KX1,KY,KX1,Yb);                                                    // kitchen | hall
+// both bedroom doors on the same wall line x=8.1
+wall(CX,YE,CX,Yb,[[5.9-YE,6.7-YE,'door'],[7.25-YE,8.05-YE,'door']]);
+wall(CX,BY,XE,BY);
+wall(HX,TY,CX,TY,[[1.25,2.05,'door']]);                              // bathroom door from the living room
+wall(HX,TY,HX,Yb);
+wall(KW,KY,KW,Yb,[[0.2,1.5,'arch']]);                                // living ↔ kitchen
+wall(KW,HY,HX,HY,[[0.05,1.45,'arch']]);                              // hall → living
 // veranda glass railing
-for(const [a,b] of [[[0,KY],[KX0,KY]],[[0,KY],[0,Yb]],[[0,Yb],[KX0,Yb]]]){seg(a,b,1.0,1.06,0.07,L({color:0xd8d8d8}));seg(a,b,0.05,1.0,0.02,mGlass);solids.push({a:P(...a),b:P(...b),t:0.1})}
+for(const [a,b] of [[[0,VY],[KW,VY]],[[0,VY],[0,KY]]]){seg(a,b,1.0,1.06,0.07,L({color:0xd8d8d8}));seg(a,b,0.05,1.0,0.02,mGlass);solids.push({a:P(...a),b:P(...b),t:0.1})}
 // door leaves
-seg([KX1+0.3,Yb],[KX1+1.25,Yb],0.01,2.08,0.07,mMetal);                 // entrance, dark metal
-leaf(CX,Y1-0.95,CX+0.8,Y1-0.95,mLattice);                               // bed1 lattice door
-leaf(CX,(Y1+Y2)/2+0.4,CX+0.8,(Y1+Y2)/2+0.4);                            // bath
-leaf(CX,Y2+0.9,CX+0.8,Y2+0.9);                                          // bed2
-leaf(KX0,KY+1.2,KX0-0.8,KY+1.2,mGlass);                                 // veranda glass door
+seg([KW+0.3,Yb],[KW+1.2,Yb],0.01,2.08,0.07,mMetal);                    // entrance
+leaf(CX,6.7,CX+0.8,6.7,mLattice);                                     // bed1 lattice door
+leaf(CX,8.05,CX+0.8,8.05);                                            // bed2
+leaf(HX+2.05,TY,HX+2.05,TY+0.8);                                      // bath
+leaf(0.4,KY,0.4,KY-0.8,mGlass);                                       // veranda glass door
 
 // ---------- furniture ----------
 const F=(x0,y0,x1,y1,h,color,yb=0)=>{const [ax,az]=P(x0,y0),[bx,bz]=P(x1,y1);return box(Math.abs(bx-ax),h,Math.abs(bz-az),color.isMaterial?color:L({color}),(ax+bx)/2,yb+h/2,(az+bz)/2)};
-// kitchen: long dark counter with stone top + glossy white tall cabinets along the hall wall, island, dining table
-F(KX1-0.62,KY+0.3,KX1-0.05,Yb-0.3,0.88,0x2e2b29);F(KX1-0.64,KY+0.3,KX1-0.03,Yb-0.3,0.05,0x6f6b68,0.88);
-F(KX1-0.38,KY+0.3,KX1-0.05,Yb-0.3,0.8,0xf7f7f5,1.55);F(KX1-0.6,KY+1.2,KX1-0.1,KY+1.8,0.02,0x111111,0.93);F(KX1-0.6,KY+2.6,KX1-0.1,KY+3.1,0.03,0x9aa0a6,0.93);
-F(KX0+1.4,KY+1.0,KX0+2.4,KY+2.4,0.9,0x6b4630);F(KX0+1.35,KY+0.95,KX0+2.45,KY+2.45,0.05,0x6e6a69,0.9);
-F(KX0+0.6,Yb-1.6,KX0+2.2,Yb-0.7,0.72,0x6a6766);for(const [x,y] of [[KX0+0.7,Yb-1.95],[KX0+1.6,Yb-1.95],[KX0+0.7,Yb-0.45],[KX0+1.6,Yb-0.45]])F(x,y,x+0.42,y+0.25,0.95,0xb59c84);
-// living: brown sofa under the glass, coffee table, TV on the kitchen-side wall, armchair
-F(4.6,3.6,6.4,4.4,0.45,0x55463d);F(4.6,3.45,6.4,3.7,0.85,0x55463d);
-F(4.9,4.8,6.0,5.4,0.4,0x7d6d5e);
-F(4.6,6.55,5.8,6.95,0.55,0x2f2622);F(4.65,6.9,5.75,6.94,0.62,0x111111,0.95);
-// entrance: wardrobe with mirror doors, armchair
-F(CX-0.45,HY+0.4,CX-0.05,Yb-1.3,2.2,0x6a2c25);F(CX-0.47,HY+0.45,CX-0.44,Yb-1.35,2.1,L({color:0xcfe3ef}),0.1);
-// bathroom
-F(XE-0.75,Y1+0.15,XE-0.1,Y1+1.9,0.55,0xffffff);F(XE-0.55,Y2-0.75,XE-0.1,Y2-0.2,0.42,0xffffff);F(CX+1.3,Y2-0.6,CX+2.1,Y2-0.12,0.85,0xffffff);
+// kitchen: counter + tall glossy cabinets on the west wall, island, dining table by the window
+F(0.05,KY+1.6,0.65,Yb-0.3,0.88,0x2e2b29);F(0.03,KY+1.6,0.67,Yb-0.3,0.05,0x6f6b68,0.88);
+F(0.12,KY+2.3,0.6,KY+2.9,0.02,0x111111,0.93);F(0.12,KY+3.4,0.6,KY+3.9,0.03,0x9aa0a6,0.93);
+F(1.6,KY+1.4,2.6,KY+2.6,0.9,0x6b4630);F(1.55,KY+1.35,2.65,KY+2.65,0.05,0x6e6a69,0.9);
+F(1.6,Yb-1.5,3.4,Yb-0.7,0.72,0x6a6766);for(const [x,y] of [[1.7,Yb-1.85],[2.7,Yb-1.85],[1.7,Yb-0.45],[2.7,Yb-0.45]])F(x,y,x+0.42,y+0.25,0.95,0xb59c84);
+// living: sofa facing the glass, coffee table, armchair
+F(4.7,5.6,6.6,6.4,0.45,0x55463d);F(4.7,6.2,6.6,6.45,0.85,0x55463d);
+F(5.1,4.4,6.2,5.0,0.4,0x7d6d5e);F(6.9,4.2,7.6,4.9,0.5,0x6d4a3a);
+// hall wardrobe with mirror doors
+F(KW+0.05,HY+0.4,KW+0.45,Yb-1.2,2.2,0x6a2c25);F(KW+0.44,HY+0.45,KW+0.47,Yb-1.25,2.1,L({color:0xcfe3ef}),0.1);
+// bathroom: tub on the south wall, toilet, sink
+F(HX+0.1,Yb-0.8,HX+1.85,Yb-0.1,0.55,0xffffff);F(CX-0.6,Yb-2.0,CX-0.1,Yb-1.45,0.42,0xffffff);F(HX+0.1,TY+1.4,HX+0.6,TY+2.2,0.85,0xffffff);
 // bedroom 1 (burgundy bed, wardrobe) · bedroom 2 (white bed, wardrobe)
-F(CX+0.9,0.6,XE-0.3,2.6,0.45,0x8a3a48);F(CX+0.9,0.4,XE-0.3,0.6,1.0,0x4a2a22);F(CX+0.12,0.3,CX+0.62,2.4,2.1,0x5a2f22);
-F(CX+0.9,Yb-2.3,XE-0.3,Yb-0.4,0.45,0xe2e2e2);F(CX+0.9,Yb-0.4,XE-0.3,Yb-0.25,1.0,0xf1f1f1);F(CX+0.12,Y2+1.2,CX+0.62,Yb-0.3,2.1,0xece6dd);
+F(CX+0.5,2.2,XE-0.15,3.9,0.45,0x8a3a48);F(XE-0.3,2.0,XE-0.1,4.1,1.0,0x4a2a22);F(CX+0.2,0.1,XE-0.2,0.7,2.1,0x5a2f22);
+F(CX+0.7,9.3,XE-0.15,10.7,0.45,0xe2e2e2);F(XE-0.3,9.1,XE-0.1,10.9,1.0,0xf1f1f1);F(CX+0.6,Yb-0.65,XE-0.2,Yb-0.1,2.1,0xece6dd);
 // veranda
-F(0.4,KY+0.4,1.2,KY+2.2,0.45,0x857360);F(0.4,KY+2.8,1.2,KY+3.6,0.45,0x6e5a44);F(1.5,KY+1.2,2.2,KY+2.0,0.4,0x5b5b5b);
+F(0.3,VY+0.4,1.1,VY+2.2,0.45,0x857360);F(0.3,VY+2.8,1.1,VY+3.6,0.45,0x6e5a44);F(1.6,VY+1.2,2.3,VY+2.0,0.4,0x5b5b5b);
 
 // ---------- lights ----------
 const lamp=(x,y,i=0.45,d=7)=>{const [px,pz]=P(x,y);const l=new THREE.PointLight(0xffe7c4,i,d);l.position.set(px,H-0.25,pz);scene.add(l)};
-lamp(KX0+2,KY+1.5);lamp(KX0+2,Yb-1.2);lamp(5.6,4.2,0.6,10);lamp((KX1+CX)/2,Yb-1.3);lamp((CX+XE)/2,Y1/2);lamp((CX+XE)/2,(Y2+Yb)/2);lamp((CX+XE)/2,(Y1+Y2)/2,0.35);
-{const [cx,cz]=P(CX-1.0,(Y1+Y2)/2);lamp(CX-1.0,(Y1+Y2)/2,0.4,5);box(0.04,0.5,0.04,mMetal,cx,H-0.25,cz);for(let i=0;i<6;i++){const a=i*Math.PI/3;box(0.5,0.02,0.02,mMetal,cx+Math.cos(a)*0.25,H-0.5,cz+Math.sin(a)*0.25,-a);const b=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,6),new THREE.MeshBasicMaterial({color:0xfff2d0}));b.position.set(cx+Math.cos(a)*0.5,H-0.5,cz+Math.sin(a)*0.5);scene.add(b)}}
+lamp(2,KY+1.5);lamp(2,Yb-1.2);lamp(5.8,4.5,0.6,10);lamp((KW+HX)/2,Yb-1.3);lamp((CX+XE)/2,BY/2);lamp((CX+XE)/2,(BY+Yb)/2);lamp((HX+CX)/2,(TY+Yb)/2,0.35);
+{const cxy=[7.2,6.9];const [cx,cz]=P(...cxy);lamp(...cxy,0.4,5);box(0.04,0.5,0.04,mMetal,cx,H-0.25,cz);for(let i=0;i<6;i++){const a=i*Math.PI/3;box(0.5,0.02,0.02,mMetal,cx+Math.cos(a)*0.25,H-0.5,cz+Math.sin(a)*0.25,-a);const b=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,6),new THREE.MeshBasicMaterial({color:0xfff2d0}));b.position.set(cx+Math.cos(a)*0.5,H-0.5,cz+Math.sin(a)*0.5);scene.add(b)}}
 
 // ---------- outside ----------
 {const g=new THREE.Mesh(new THREE.PlaneGeometry(500,500),L({color:0x1d2633}));g.rotation.x=-Math.PI/2;g.position.y=-18;scene.add(g);
  const winMat=new THREE.MeshBasicMaterial({color:0xffcf7a}),bMat=[0x2b3445,0x323b4d,0x262e3d].map(c=>L({color:c}));
  for(let i=0;i<90;i++){const a=rnd()*Math.PI*2,d=26+rnd()*60,h=6+rnd()*22,w=4+rnd()*7;const x=Math.cos(a)*d,z=Math.sin(a)*d;box(w,h,w,bMat[i%3],x,h/2-18,z);
    for(let k=0;k<6;k++)box(0.5,0.4,0.05,winMat,x+(rnd()-0.5)*w*0.8,-18+rnd()*h,z+w/2+0.03)}
- const roof=new THREE.Mesh(new THREE.PlaneGeometry(XE+8,Yb+8),L({color:0x3a3f47}));roof.rotation.x=-Math.PI/2;roof.position.set(OX+XE/2,-0.03,0);scene.add(roof)}
+ const roof=new THREE.Mesh(new THREE.PlaneGeometry(XE+8,Yb+8),L({color:0x3a3f47}));roof.rotation.x=-Math.PI/2;roof.position.set(0,-0.03,0);scene.add(roof)}
 
 // ---------- 3D labels for the top view ----------
 function label(text,x,y){const c=document.createElement('canvas');c.width=640;c.height=128;const g=c.getContext('2d');g.font='bold 52px "Noto Sans Georgian",sans-serif';g.textAlign='center';g.textBaseline='middle';const w=Math.min(630,g.measureText(text).width+40);g.fillStyle='rgba(20,26,34,.8)';g.fillRect(320-w/2,24,w,80);g.fillStyle='#fff';g.fillText(text,320,66);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(3.2,0.64,1);const [px,pz]=P(x,y);s.position.set(px,H+0.8,pz);s.renderOrder=10;s.visible=false;scene.add(s);return s}
-const labels=ROOMS.map(r=>{let cx=0,cy=0;r.poly.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=r.poly.length;cy/=r.poly.length;if(r.id==='living'){cx=6.6;cy=2.6}return label(r.a?`${r.n} · ${r.a} მ²`:r.n,cx,cy)});
+const labels=ROOMS.map(r=>{let cx=0,cy=0;r.poly.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=r.poly.length;cy/=r.poly.length;if(r.id==='living'){cx=6.0;cy=3.2}return label(r.a?`${r.n} · ${r.a} მ²`:r.n,cx,cy)});
 
 // ---------- controls ----------
 let mode='walk';
-const me={x:(KX1+CX)/2,y:Yb-0.5,yaw:0,pitch:-0.05};
+const me={x:(KW+HX)/2,y:Yb-0.5,yaw:0,pitch:-0.05};
 const orbit={th:0.5,ph:0.95,r:19};
 const keys={};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
@@ -254,7 +259,7 @@ function tick(now){const dt=Math.min(0.05,(now-prev)/1000);prev=now;
     const dx=(fx*f+rx*st)*sp,dy=(fy*f+ry*st)*sp;
     if(dx||dy){if(!blocked(me.x+dx,me.y+dy)){me.x+=dx;me.y+=dy}else if(!blocked(me.x+dx,me.y))me.x+=dx;else if(!blocked(me.x,me.y+dy))me.y+=dy;showRoom()}
     const [px,pz]=P(me.x,me.y);cam.position.set(px,EYE,pz);cam.rotation.set(-me.pitch,me.yaw,0);cam.fov=72}
-  else{cam.position.set(OX+XE/2+orbit.r*Math.sin(orbit.ph)*Math.sin(orbit.th),orbit.r*Math.cos(orbit.ph),orbit.r*Math.sin(orbit.ph)*Math.cos(orbit.th));cam.lookAt(OX+XE/2,0,0);cam.fov=50}
+  else{cam.position.set(orbit.r*Math.sin(orbit.ph)*Math.sin(orbit.th),orbit.r*Math.cos(orbit.ph),orbit.r*Math.sin(orbit.ph)*Math.cos(orbit.th));cam.lookAt(0,0,0);cam.fov=50}
   cam.updateProjectionMatrix();R.render(scene,cam);drawMap();requestAnimationFrame(tick)}
 setMode('walk');showRoom();document.getElementById('load').remove();requestAnimationFrame(tick);
 }
