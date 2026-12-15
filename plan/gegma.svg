@@ -18,11 +18,9 @@
 <text x="215.39999999999998" y="745.1999999999999" font-size="16" text-anchor="middle" font-weight="bold">სასადილო</text>
 <text x="215.39999999999998" y="765.04" font-size="14" text-anchor="middle" fill="#c0392b">≈ 10.3 მ²</text>
 <text x="215.39999999999998" y="780.54" font-size="10" text-anchor="middle" fill="#777">3.40 × 3.04 მ</text>
-<rect x="320.79999999999995" y="699.3199999999999" width="211.57562272081088" height="188.48000000000005" fill="none" stroke="#222" stroke-width="5"/>
-<text x="426.5878113604054" y="751.4" font-size="16" text-anchor="middle" font-weight="bold">შესასვლელი</text>
-<text x="426.5878113604054" y="770.0" font-size="16" text-anchor="middle" font-weight="bold">დერეფანი</text>
-<text x="426.5878113604054" y="789.8399999999999" font-size="14" text-anchor="middle" fill="#c0392b">≈ 10.4 მ²</text>
-<text x="426.5878113604054" y="805.3399999999999" font-size="10" text-anchor="middle" fill="#777">3.41 × 3.04 მ</text>
+<rect x="320.79999999999995" y="699.3199999999999" width="71.90816880881954" height="188.48000000000005" fill="none" stroke="#222" stroke-width="5"/>
+<text x="346.7540844044098" y="766.9" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 346.7540844044098 766.9)">შესასვლელი</text>
+<text x="366.7540844044098" y="766.9" font-size="13" fill="#c0392b" text-anchor="middle" transform="rotate(-90 366.7540844044098 766.9)">≈ 3.5 მ²</text>
 <rect x="532.3756227208108" y="150" width="235.46319302799918" height="424.7" fill="none" stroke="#222" stroke-width="5"/>
 <text x="648.4009642128683" y="410.40000000000003" font-size="16" text-anchor="middle" font-weight="bold">საძინებელი 1</text>
 <text x="648.4009642128683" y="430.23999999999995" font-size="14" text-anchor="middle" fill="#c0392b">≈ 26.0 მ²</text>
@@ -30,15 +28,14 @@
 <rect x="532.3756227208108" y="574.7" width="81.90024105321697" height="71.30000000000003" fill="none" stroke="#222" stroke-width="5"/>
 <text x="573.3257432474194" y="615.0" font-size="13" text-anchor="middle" font-weight="bold">დერ.</text>
 <text x="573.3257432474194" y="634.8399999999999" font-size="11" text-anchor="middle" fill="#c0392b">1.5 მ²</text>
-<rect x="532.3756227208108" y="646.0" width="81.90024105321697" height="241.8" fill="none" stroke="#222" stroke-width="5"/>
-<text x="573.3257432474194" y="745.1999999999999" font-size="13" text-anchor="middle" font-weight="bold">სველი</text>
-<text x="573.3257432474194" y="763.8000000000001" font-size="13" text-anchor="middle" font-weight="bold">წერტილი</text>
-<text x="573.3257432474194" y="783.6399999999999" font-size="14" text-anchor="middle" fill="#c0392b">≈ 5.2 მ²</text>
-<text x="573.3257432474194" y="799.1399999999999" font-size="10" text-anchor="middle" fill="#777">1.32 × 3.90 მ</text>
 <rect x="614.2758637740278" y="574.7" width="153.5629519747822" height="313.1" fill="none" stroke="#222" stroke-width="5"/>
 <text x="689.3510847394771" y="732.8000000000001" font-size="13" text-anchor="middle" font-weight="bold">საძინებელი 2</text>
 <text x="689.3510847394771" y="752.64" font-size="14" text-anchor="middle" fill="#c0392b">≈ 12.5 მ²</text>
 <text x="689.3510847394771" y="768.14" font-size="10" text-anchor="middle" fill="#777">2.48 × 5.05 მ</text>
+<polygon points="532.3756227208108,646.0 614.2758637740278,646.0 614.2758637740278,887.8000000000001 392.7081688088195,887.8000000000001 392.7081688088195,699.3199999999999 532.3756227208108,699.3199999999999" fill="none" stroke="#222" stroke-width="5"/>
+<text x="503.4920162914237" y="763.8000000000001" font-size="16" text-anchor="middle" font-weight="bold">სველი წერტილი</text>
+<text x="503.4920162914237" y="783.64" font-size="15" text-anchor="middle" fill="#c0392b">≈ 12.0 მ²</text>
+<text x="503.4920162914237" y="799.14" font-size="10" text-anchor="middle" fill="#777">3.57 × 3.04 მ + ნიშა</text>
 <path d="M320.79999999999995,699.3199999999999 L320.79999999999995,460.0 Q426.5878113604054,323.6 532.3756227208108,460.0 L532.3756227208108,699.3199999999999" fill="none" stroke="#222" stroke-width="5"/>
 <text x="426.5878113604054" y="630.5" font-size="15" text-anchor="middle" font-weight="bold">მომრგვალებული</text>
 <text x="426.5878113604054" y="649.1" font-size="15" text-anchor="middle" font-weight="bold">მისაღები</text>
@@ -48,16 +45,15 @@
 <line x1="110.0" y1="491.0" x2="320.79999999999995" y2="491.0" stroke="#000" stroke-width="9" stroke-linecap="square"/>
 <line x1="320.79999999999995" y1="491.0" x2="320.79999999999995" y2="460.0" stroke="#000" stroke-width="9" stroke-linecap="square"/>
 <line x1="114.7909090909091" y1="699.3199999999999" x2="222.58636363636364" y2="699.3199999999999" stroke="#fff" stroke-width="13"/>
-<line x1="354.92510043884045" y1="699.3199999999999" x2="498.2505222819704" y2="699.3199999999999" stroke="#fff" stroke-width="13"/>
-<text x="426.5878113604054" y="696.84" font-size="9" text-anchor="middle" ></text>
+<line x1="327.62502008776806" y1="699.3199999999999" x2="385.8831487210515" y2="699.3199999999999" stroke="#fff" stroke-width="13"/>
 <line x1="320.79999999999995" y1="522.0" x2="320.79999999999995" y2="670.8000000000001" stroke="#fff" stroke-width="13"/>
 <line x1="157.9090909090909" y1="491.0" x2="253.72727272727272" y2="491.0" stroke="#cfe6fb" stroke-width="13"/>
 <line x1="157.9090909090909" y1="491.0" x2="253.72727272727272" y2="491.0" stroke="#2b6aa6" stroke-width="2.5"/>
 <text x="205.8181818181818" y="486.04" font-size="11" text-anchor="middle" fill="#2b6aa6">შუშის კარი</text>
-<line x1="382.22518078991277" y1="887.8000000000001" x2="450.4753816675937" y2="887.8000000000001" stroke="#fff" stroke-width="13"/>
-<line x1="382.22518078991277" y1="887.8000000000001" x2="382.22518078991277" y2="819.5497991223192" stroke="#333" stroke-width="3"/>
-<path d="M382.22518078991277,819.5497991223192 A68.25020087768092,68.25020087768092 0 0 1 450.4753816675937,887.8000000000001" fill="none" stroke="#999" stroke-dasharray="4 3"/>
-<text x="416.35028122875326" y="921.9" font-size="15" text-anchor="middle" font-weight="bold">▲ შესასვლელი კარი</text>
+<line x1="389.2956587649355" y1="887.8000000000001" x2="333.49565876493557" y2="887.8000000000001" stroke="#fff" stroke-width="13"/>
+<line x1="389.2956587649355" y1="887.8000000000001" x2="389.2956587649355" y2="832.0000000000001" stroke="#333" stroke-width="3"/>
+<path d="M389.2956587649355,832.0000000000001 A55.799999999999955,55.799999999999955 0 0 0 333.49565876493557,887.8000000000001" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+<text x="356.7540844044098" y="921.9" font-size="15" text-anchor="middle" font-weight="bold">▲ შესასვლელი კარი</text>
 <line x1="532.3756227208108" y1="472.40000000000003" x2="532.3756227208108" y2="525.0999999999999" stroke="#fff" stroke-width="13"/>
 <line x1="532.3756227208108" y1="472.40000000000003" x2="585.0756227208108" y2="472.40000000000003" stroke="#333" stroke-width="3"/>
 <path d="M585.0756227208108,472.40000000000003 A52.699999999999875,52.699999999999875 0 0 1 532.3756227208108,525.0999999999999" fill="none" stroke="#999" stroke-dasharray="4 3"/>
@@ -82,7 +78,6 @@
 <text x="131.5590909090909" y="596.4000000000001" font-size="9" text-anchor="middle" ></text>
 <rect x="177.07272727272726" y="813.4" width="76.65454545454546" height="49.600000000000044" fill="#ddd" stroke="#555"/>
 <text x="215.39999999999998" y="776.1999999999999" font-size="9" text-anchor="middle" ></text>
-<rect x="331.0375301316521" y="847.5" width="40.9501205266086" height="34.100000000000044" fill="#e8dccc" stroke="#555"/>
 <rect x="597.2133135546076" y="255.39999999999998" width="105.7878113604055" height="111.60000000000001" fill="#f2dede" stroke="#a77"/>
 <rect x="641.5759441251002" y="782.4" width="109.20032140428953" height="96.10000000000005" fill="#f2dede" stroke="#a77"/>
 <line x1="110.0" y1="956.0" x2="767.83881574881" y2="956.0" stroke="#444" stroke-width="1" stroke-linecap="square"/>
